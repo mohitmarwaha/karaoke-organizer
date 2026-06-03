@@ -22,9 +22,8 @@ A mobile-responsive web app where singers can sign up to sing songs at admin-cre
 
 | Role | Auth | Capabilities |
 |---|---|---|
-| Admin | Username + password (env vars) | Create/manage events, view and manage queues |
-| Singer | None | Submit songs, claim companion slots, view queue |
-| Guest | None | Browse open duet slots, view queue (read-only) |
+| Admin | Username + password (env vars) | Create/manage events, view and manage queues, delete any song request |
+| Singer/Guest | None | Submit songs, claim companion slots, browse open duets, view queue |
 
 ---
 
@@ -77,7 +76,7 @@ No other tables. Admins are not stored in the database.
 1. Navigates to `/admin`, logs in with shared username + password
 2. Creates events: title + date/time
 3. Views the queue for any event — all `QUEUED` songs ordered by `queued_at`
-4. Can delete any song request from the queue (e.g. singer left)
+4. Can delete any song request regardless of status (`OPEN` or `QUEUED`) — e.g. singer left or duet no longer needed
 
 ---
 
@@ -85,7 +84,7 @@ No other tables. Admins are not stored in the database.
 
 | Route | Description |
 |---|---|
-| `/` | Home — list of upcoming events; past events shown separately or hidden |
+| `/` | Home — upcoming events listed prominently; past events shown in a collapsed section below |
 | `/events/[id]` | Event page — submit a song + browse open duet slots (searchable) |
 | `/events/[id]/queue` | Queue view — ordered list of all queued songs for the event (public, read-only) |
 | `/admin` | Admin login |
@@ -101,7 +100,7 @@ No other tables. Admins are not stored in the database.
 - **Past events:** Events with a date in the past are shown separately (or hidden) on the home page so the active event is always prominent.
 - **No events yet:** Home page shows a friendly "no upcoming events" message when no events have been created.
 - **Solo part selection:** The Male/Female part selector is hidden for solo songs; it only appears when Duet is selected.
-- **Admin deletes a song:** Hard delete — removed from queue entirely.
+- **Admin deletes a song:** Hard delete — removed entirely, whether `OPEN` or `QUEUED`.
 
 ---
 
