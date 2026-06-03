@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum EventStatus {
+  OPEN
+  COMPLETED
+}
+
+enum SongType {
+  SOLO
+  DUET
+}
+
+enum VocalPart {
+  MALE
+  FEMALE
+}
+
+enum SongStatus {
+  OPEN
+  QUEUED
+}
+
+model Event {
+  id           String        @id @default(cuid())
+  title        String
+  date         DateTime
+  location     String
+  status       EventStatus   @default(OPEN)
+  createdAt    DateTime      @default(now())
+  songRequests SongRequest[]
+}
+
+model SongRequest {
+  id             String     @id @default(cuid())
+  eventId        String
+  songTitle      String
+  movieName      String?
+  type           SongType
+  leadSingerName String
+  leadPart       VocalPart?
+  companionName  String?
+  status         SongStatus @default(OPEN)
+  createdAt      DateTime   @default(now())
+  queuedAt       DateTime?
+  event          Event      @relation(fields: [eventId], references: [id], onDelete: Cascade)
+}
