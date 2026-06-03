@@ -50,4 +50,7 @@ model SongRequest {
   createdAt      DateTime   @default(now())
   queuedAt       DateTime?
   event          Event      @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId])
+  @@index([queuedAt])
 }
