@@ -36,6 +36,7 @@ A mobile-responsive web app where singers can sign up to sing songs at admin-cre
 | title | String | e.g. "Friday Night Karaoke" |
 | date | DateTime | Date and start time of the event |
 | location | String | e.g. "The Blue Room, 123 Main St" |
+| status | Enum: OPEN \| COMPLETED | OPEN = accepting submissions; COMPLETED = read-only |
 | created_at | DateTime | |
 
 ### SongRequest
@@ -76,9 +77,10 @@ No other tables. Admins are not stored in the database.
 
 ### Admin Manages Events
 1. Navigates to `/admin`, logs in with shared username + password
-2. Creates events: title + date/time
+2. Creates events: title, date/time, location
 3. Views the queue for any event — all `QUEUED` songs ordered by `queued_at`
 4. Can delete any song request regardless of status (`OPEN` or `QUEUED`) — e.g. singer left or duet no longer needed
+5. Marks an event as `COMPLETED` when the show is done — all song requests in that event become read-only instantly
 
 ---
 
@@ -86,12 +88,12 @@ No other tables. Admins are not stored in the database.
 
 | Route | Description |
 |---|---|
-| `/` | Home — upcoming events listed prominently; past events shown in a collapsed section below |
-| `/events/[id]` | Event page — submit a song + browse open duet slots (searchable) |
-| `/events/[id]/queue` | Queue view — ordered list of all queued songs for the event (public, read-only) |
+| `/` | Home — `OPEN` events listed prominently; `COMPLETED` events in a collapsed section below |
+| `/events/[id]` | Event page — submit a song + browse open duet slots (searchable); read-only if event is `COMPLETED` |
+| `/events/[id]/queue` | Queue view — ordered list of all queued songs; shows singer names and companion names; read-only |
 | `/admin` | Admin login |
-| `/admin/events` | Create and list events |
-| `/admin/events/[id]` | Manage a specific event's queue (with delete controls) |
+| `/admin/events` | Create and list all events |
+| `/admin/events/[id]` | Manage event queue (delete song requests, mark event as `COMPLETED`) |
 
 ---
 
@@ -102,7 +104,8 @@ No other tables. Admins are not stored in the database.
 - **Past events:** Events with a date in the past are shown separately (or hidden) on the home page so the active event is always prominent.
 - **No events yet:** Home page shows a friendly "no upcoming events" message when no events have been created.
 - **Solo part selection:** The Male/Female part selector is hidden for solo songs; it only appears when Duet is selected.
-- **Admin deletes a song:** Hard delete — removed entirely, whether `OPEN` or `QUEUED`.
+- **Admin deletes a song:** Hard delete — removed entirely, whether `OPEN` or `QUEUED`. Not possible once the event is `COMPLETED`.
+- **Completed event is fully read-only:** No song submissions, no companion claims, no deletes. Visitors can browse the event page and queue to see what was played and who sang.
 
 ---
 
