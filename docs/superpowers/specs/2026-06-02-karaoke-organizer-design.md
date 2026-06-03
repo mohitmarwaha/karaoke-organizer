@@ -44,6 +44,7 @@ A mobile-responsive web app where singers can sign up to sing songs at admin-cre
 | id | String (cuid) | Primary key |
 | event_id | String | FK → Event |
 | song_title | String | Entered by singer |
+| movie_name | String \| null | Optional — movie/film the song is from |
 | type | Enum: SOLO \| DUET | |
 | lead_singer_name | String | Typed inline by singer |
 | lead_part | Enum: MALE \| FEMALE \| null | Duets only |
