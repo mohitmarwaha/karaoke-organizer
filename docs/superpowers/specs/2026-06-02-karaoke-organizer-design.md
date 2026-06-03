@@ -35,6 +35,7 @@ A mobile-responsive web app where singers can sign up to sing songs at admin-cre
 | id | String (cuid) | Primary key |
 | title | String | e.g. "Friday Night Karaoke" |
 | date | DateTime | Date and start time of the event |
+| location | String | e.g. "The Blue Room, 123 Main St" |
 | created_at | DateTime | |
 
 ### SongRequest
